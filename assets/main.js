@@ -19,6 +19,22 @@
     });
   }
 
+  // Light/dark switch: light by default, remembers the visitor's choice
+  var tt = document.querySelector('[data-theme-toggle]');
+  if (tt) {
+    var root = document.documentElement;
+    var label = function () { tt.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'); };
+    label();
+    tt.addEventListener('click', function () {
+      var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.classList.add('theme-switching');
+      if (next === 'dark') root.dataset.theme = 'dark'; else delete root.dataset.theme;
+      try { localStorage.setItem('sc-theme', next); } catch (e) {}
+      label();
+      setTimeout(function () { root.classList.remove('theme-switching'); }, 400);
+    });
+  }
+
   // Header border on scroll
   var header = document.querySelector('.site-header');
   var onScroll = function () { if (header) header.classList.toggle('scrolled', window.scrollY > 8); };

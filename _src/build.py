@@ -15,7 +15,9 @@ VER = datetime.datetime.now().strftime("%Y%m%d%H%M")
 UPDATED = TODAY.strftime("%B %-d, %Y")
 
 CHECK = '<svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
-LOGO = '<svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f6b5c"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+LOGO = '<svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="logo-bg" width="32" height="32" rx="8"/><path class="logo-check" d="M9 16.5l4.5 4.5L23 11.5"/></svg>'
+WORD = '<span class="logo-word"><strong>Site</strong>Comply</span>'
+THEME_BTN = '<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg></button>'
 def icon(path):
     return f'<div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{path}</svg></div>'
 I_SCALE = '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>'
@@ -40,9 +42,10 @@ def header(active):
     return f'''<a class="skip" href="#main">Skip to main content</a>
 <header class="site-header">
   <nav class="container nav" aria-label="Main">
-    <a class="logo" href="index.html" aria-label="SiteComply home">{LOGO}<span>SiteComply</span></a>
+    <a class="logo" href="index.html" aria-label="SiteComply home">{LOGO}{WORD}</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="sr-only">Menu</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <ul class="nav-links" id="nav-links">{items}<li class="nav-cta"><a class="btn btn-primary btn-sm" href="index.html#scan">Get a free scan</a></li></ul>
+    {THEME_BTN}
   </nav>
 </header>'''
 
@@ -50,7 +53,7 @@ FOOTER = f'''<footer class="site-footer">
   <div class="container">
     <div class="foot-grid">
       <div>
-        <a class="logo" href="index.html">{LOGO}<span>SiteComply</span></a>
+        <a class="logo" href="index.html">{LOGO}{WORD}</a>
         <p>Accessibility compliance auditing, remediation and monitoring for Ontario municipalities and public sector organizations.</p>
         <p>Ontario-based · Canadian-owned<br><a href="mailto:{EMAIL}">{EMAIL}</a></p>
       </div>
@@ -89,7 +92,8 @@ def page(fname, title, desc, active, body, schema=""):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{canon}">
-<meta name="theme-color" content="#f7f6f2">
+<meta name="theme-color" content="#f4f0e6">
+<script>try{{var t=localStorage.getItem("sc-theme");if(t==="dark")document.documentElement.dataset.theme="dark"}}catch(e){{}}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SiteComply">
 <meta property="og:title" content="{title}">
@@ -101,7 +105,7 @@ def page(fname, title, desc, active, body, schema=""):
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400..800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css?v={VER}">
 {('<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>') if (TURNSTILE_SITEKEY and "cf-turnstile" in body) else ""}
 {schema}
@@ -206,7 +210,7 @@ wk = "".join(f'<text x="{x:.1f}" y="{H+4}" text-anchor="middle" font-size="10" c
 chart = f'''<svg viewBox="0 0 {W} {H+10}" role="img" aria-labelledby="chart-t chart-d">
 <title id="chart-t">Open issues over 7 weeks</title>
 <desc id="chart-d">Open accessibility issues fell each week, from 64 in week 1 to 31 in week 7.</desc>
-<defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0f6b5c" stop-opacity=".18"/><stop offset="1" stop-color="#0f6b5c" stop-opacity="0"/></linearGradient></defs>
+<defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop class="c-grad" offset="0" stop-opacity=".2"/><stop class="c-grad" offset="1" stop-opacity="0"/></linearGradient></defs>
 <line class="c-axis" x1="{P}" x2="{W-P}" y1="{H-P}" y2="{H-P}"/>
 <path d="{area}" fill="url(#g)"/>
 <polyline class="c-line" points="{line}" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
@@ -235,7 +239,7 @@ home = f'''
   <div class="container hero-grid">
     <div>
       <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Accessibility compliance for governments in Ontario</span>
-      <h1>Make your website AODA compliant</h1>
+      <h1>Make your website <em>AODA compliant</em></h1>
       <p class="lede">SiteComply helps Ontario municipalities and public sector organizations meet their AODA obligations and WCAG standards, with audits, fixes and ongoing monitoring.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="#scan">Get a free site scan</a>
@@ -309,7 +313,7 @@ home = f'''
   </div>
 </section>
 
-<section class="section" id="how" aria-labelledby="how-h">
+<section class="section sky" id="how" aria-labelledby="how-h">
   <div class="container">
     <div class="section-head reveal">
       <span class="kicker">How it works</span>
@@ -326,7 +330,7 @@ home = f'''
 
 {founders_section()}
 <section class="section alt" id="faq" aria-labelledby="faq-h">
-  <div class="container">
+  <div class="container faq-grid">
     <div class="section-head reveal">
       <span class="kicker">FAQ</span>
       <h2 id="faq-h">Frequently asked questions</h2>
