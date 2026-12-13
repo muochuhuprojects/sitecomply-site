@@ -13,19 +13,20 @@ def ratio(a, b):
     a, b = sorted((lum(a), lum(b)), reverse=True); return (a + .05) / (b + .05)
 TEXT = 4.5; UI = 3.0
 PAIRS = [(fg, bg, TEXT) for fg in ("ink", "ink-2", "muted", "accent-text", "low") for bg in ("paper", "surface", "sunk")]
+PAIRS += [(fg, bg, TEXT) for fg in ("ink", "ink-2", "muted", "accent-text", "cobalt") for bg in ("sky", "accent-soft")]
 PAIRS += [("good", "paper", TEXT), ("good", "surface", TEXT), ("good", "sunk", TEXT), ("accent-ink", "accent", TEXT),
-          ("accent-text", "accent-soft", TEXT), ("ink", "accent-soft", TEXT), ("cobalt", "paper", TEXT), ("cobalt", "surface", TEXT),
-          ("cobalt", "sky", TEXT), ("ink", "sky", TEXT), ("ink-2", "sky", TEXT), ("bad-ink", "bad-bg", TEXT), ("warn-ink", "warn-bg", TEXT),
-          ("ok-ink", "ok-bg", TEXT), ("info-ink", "info-bg", TEXT), ("na-ink", "na-bg", TEXT),
-          ("field-line", "paper", UI), ("field-line", "surface", UI), ("accent", "paper", UI), ("accent", "sunk", UI),
-          ("cobalt", "sunk", UI)]
+          ("accent-ink", "accent-hover", TEXT), ("cobalt", "paper", TEXT), ("cobalt", "surface", TEXT), ("cobalt", "sunk", TEXT),
+          ("bad-ink", "bad-bg", TEXT), ("warn-ink", "warn-bg", TEXT), ("ok-ink", "ok-bg", TEXT), ("info-ink", "info-bg", TEXT),
+          ("na-ink", "na-bg", TEXT), ("ink", "sunk", TEXT),
+          ("field-line", "paper", UI), ("field-line", "surface", UI), ("field-line", "sunk", UI), ("field-line", "sky", UI),
+          ("accent", "paper", UI), ("accent", "sunk", UI), ("accent", "sky", UI)]
 bad = 0
 for name, t in (("light", light), ("dark", dark)):
     for fg, bg, need in PAIRS:
         r = ratio(t[fg], t[bg])
         if r < need: bad += 1; print(f"FAIL {name}: {fg} on {bg} = {r:.2f} (needs {need})")
 # fixed footer colours
-for fg in ("#c5c9e6", "#ffffff", "#a3b1ff", "#e3e6f7", "#ff9a66"):
-    r = ratio(fg, "#0d1230")
+for fg in ("#d6deea", "#ffffff", "#b9d2f2", "#e6ecf4"):
+    r = ratio(fg, "#10243f")
     if r < TEXT: bad += 1; print(f"FAIL footer: {fg} = {r:.2f}")
 print("all pairs pass" if not bad else f"{bad} failing"); sys.exit(1 if bad else 0)

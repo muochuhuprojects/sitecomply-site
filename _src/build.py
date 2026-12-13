@@ -92,7 +92,7 @@ def page(fname, title, desc, active, body, schema=""):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{canon}">
-<meta name="theme-color" content="#f4f0e6">
+<meta name="theme-color" content="#ffffff">
 <script>try{{var t=localStorage.getItem("sc-theme");if(t==="dark")document.documentElement.dataset.theme="dark"}}catch(e){{}}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SiteComply">
@@ -105,7 +105,7 @@ def page(fname, title, desc, active, body, schema=""):
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400..800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css?v={VER}">
 {('<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>') if (TURNSTILE_SITEKEY and "cf-turnstile" in body) else ""}
 {schema}
@@ -206,17 +206,17 @@ pts = [(P + i*(W-2*P)/6, P + (mx-v)*(H-2*P)/(mx-mn)) for i,v in enumerate(weeks)
 line = " ".join(f"{x:.1f},{y:.1f}" for x,y in pts)
 area = f"M{pts[0][0]:.1f},{H-P} L" + " L".join(f"{x:.1f},{y:.1f}" for x,y in pts) + f" L{pts[-1][0]:.1f},{H-P} Z"
 dots = "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.5" class="c-dot" stroke-width="2"/>' for x,y in pts)
-wk = "".join(f'<text x="{x:.1f}" y="{H+4}" text-anchor="middle" font-size="10" class="c-txt">W{i+1}</text>' for i,(x,y) in enumerate(pts))
+wk = "".join(f'<text x="{x:.1f}" y="{H+4}" text-anchor="middle" font-size="12" class="c-txt">W{i+1}</text>' for i,(x,y) in enumerate(pts))
 chart = f'''<svg viewBox="0 0 {W} {H+10}" role="img" aria-labelledby="chart-t chart-d">
 <title id="chart-t">Open issues over 7 weeks</title>
 <desc id="chart-d">Open accessibility issues fell each week, from 64 in week 1 to 31 in week 7.</desc>
 <defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop class="c-grad" offset="0" stop-opacity=".2"/><stop class="c-grad" offset="1" stop-opacity="0"/></linearGradient></defs>
 <line class="c-axis" x1="{P}" x2="{W-P}" y1="{H-P}" y2="{H-P}"/>
 <path d="{area}" fill="url(#g)"/>
-<polyline class="c-line" points="{line}" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline class="c-line" pathLength="1" points="{line}" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
 {dots}{wk}
-<text x="{pts[0][0]+6:.1f}" y="{pts[0][1]-6:.1f}" font-size="11" font-weight="700" class="c-val">64</text>
-<text x="{pts[-1][0]-4:.1f}" y="{pts[-1][1]-9:.1f}" text-anchor="end" font-size="11" font-weight="700" class="c-val end">31</text>
+<text x="{pts[0][0]+6:.1f}" y="{pts[0][1]-6:.1f}" font-size="13" font-weight="700" class="c-val">64</text>
+<text x="{pts[-1][0]-4:.1f}" y="{pts[-1][1]-9:.1f}" text-anchor="end" font-size="13" font-weight="700" class="c-val end">31</text>
 </svg>'''
 issues = [("Missing alt text",14),("Low colour contrast",9),("Missing form labels",5),("PDF not tagged",3)]
 issue_li = "".join(f'<li><span>{n}</span><b>{c}</b><span class="bar" aria-hidden="true"><i style="width:{c/14*100:.0f}%"></i></span></li>' for n,c in issues)
