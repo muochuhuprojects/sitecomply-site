@@ -16,6 +16,7 @@ UPDATED = TODAY.strftime("%B %-d, %Y")
 
 CHECK = '<svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
 LOGO = '<svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect class="logo-bg" width="32" height="32" rx="8"/><path class="logo-check" d="M9 16.5l4.5 4.5L23 11.5"/></svg>'
+ARROW = '<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>'
 WORD = '<span class="logo-word"><strong>Site</strong>Comply</span>'
 THEME_BTN = '<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg></button>'
 def icon(path):
@@ -35,7 +36,7 @@ I_MAPLE = '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx=
 I_MAIL = '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>'
 I_EYE = '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'
 
-NAV = [("Services","index.html#services","services"),("How it works","index.html#how","how"),("About","about.html","about"),("Resources","resources.html","resources"),("Contact","contact.html","contact")]
+NAV = [("Services","index.html#services","services"),("How it works","index.html#how","how"),("Procurement","index.html#procurement","procurement"),("About","about.html","about"),("Resources","resources.html","resources"),("Contact","contact.html","contact")]
 
 def header(active):
     items = "".join(f'<li><a href="{h}"{" aria-current=\"page\"" if k==active else ""}>{t}</a></li>' for t,h,k in NAV)
@@ -61,14 +62,17 @@ FOOTER = f'''<footer class="site-footer">
         <li><a href="index.html#services">Accessibility Audits</a></li>
         <li><a href="index.html#services">Remediation Support</a></li>
         <li><a href="index.html#services">Ongoing Monitoring</a></li>
-        <li><a href="index.html#services">Staff Training</a></li></ul></div>
+        <li><a href="index.html#services">Staff Training</a></li>
+        <li><a href="index.html#compare">Free scan or full audit</a></li></ul></div>
       <div><h2>Resources</h2><ul>
         <li><a href="aoda-guide.html">AODA Guide</a></li>
         <li><a href="wcag-overview.html">WCAG Overview</a></li>
         <li><a href="compliance-checklist.html">Compliance Checklist</a></li>
+        <li><a href="demo.html">Sample reports</a></li>
         <li><a href="resources.html">All resources</a></li></ul></div>
       <div><h2>Company</h2><ul>
         <li><a href="about.html">About</a></li>
+        <li><a href="index.html#procurement">For procurement teams</a></li>
         <li><a href="contact.html">Contact</a></li>
         <li><a href="accessibility.html">Accessibility Statement</a></li>
         <li><a href="privacy.html">Privacy Policy</a></li>
@@ -225,30 +229,33 @@ faq = [
  ("Does AODA apply to my municipality?", "Yes. All Ontario public sector organizations, including municipalities, school boards, hospitals, colleges and provincial agencies, must comply with the Integrated Accessibility Standards Regulation (IASR) under AODA. That includes meeting WCAG 2.0 Level AA on their public websites and web content."),
  ("What is WCAG and which version applies?", "WCAG (Web Content Accessibility Guidelines) is the international standard for web accessibility. Ontario's AODA currently mandates WCAG 2.0 Level AA. SiteComply also evaluates against WCAG 2.1 and 2.2, so your site is ready when the standard is updated and works better for everyone today."),
  ("How long does an audit take?", "A typical audit takes five to ten business days, depending on the size and complexity of your website. You receive a detailed report with prioritized findings and remediation guidance."),
- ("What does the free scan include?", "The free scan is an automated review of your homepage and key pages. It identifies common accessibility barriers and gives you a snapshot of your current compliance status, with no obligation. The scan covers only pages that are publicly available on your website."),
+ ("What does the free scan include?", "The free scan is an automated test of up to 25 public pages of your website. It identifies common accessibility barriers and gives you a snapshot of your current compliance status, with no obligation. The scan covers only pages that are publicly available on your website."),
  ("Is an automated scan enough to be compliant?", "No. Automated tools reliably catch only a portion of WCAG issues. Our full audits combine automated scanning with manual testing using a keyboard and screen readers, which is how real residents experience your site."),
  ("Do you check PDFs and other documents?", "Yes. Documents posted on your website are web content under AODA. We review PDFs, Word files and forms for tagging, reading order, alternative text and contrast, and help your team fix or replace them."),
+ ("How do we get a quote or invite you to bid?", "Email your RFP, RFQ or a short description of your website to matt@sitecomply.ca, or use the contact form. We reply within one business day. Quotes are based on the size of your site: its templates, key pages and documents."),
  ("Can you work with our existing web vendor or CMS?", "Yes. We work alongside your internal team or development partners on any platform, including eSolutions, Granicus (govAccess), WordPress, Drupal and custom builds. We provide code-level guidance and verify each fix."),
 ]
 faq_html = "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faq)
 faq_schema = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[' + ",".join('{"@type":"Question","name":%s,"acceptedAnswer":{"@type":"Answer","text":%s}}' % (__import__("json").dumps(q), __import__("json").dumps(a)) for q,a in faq) + ']}</script>'
 org_schema = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"SiteComply","url":"https://sitecomply.ca","email":"matt@sitecomply.ca","areaServed":{"@type":"State","name":"Ontario"},"description":"Accessibility compliance audits, remediation and monitoring for Ontario municipalities and public sector organizations."}</script>'
 
+YES = '<span class="yn yes">' + CHECK + '<span class="sr-only">Included</span></span>'
+NO = '<span class="yn no"><span aria-hidden="true">–</span><span class="sr-only">Not included</span></span>'
 home = f'''
 <section class="hero">
   <div class="container hero-grid">
     <div>
-      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Accessibility compliance for governments in Ontario</span>
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Accessibility compliance for Ontario's public sector</span>
       <h1>Make your website <em>AODA compliant</em></h1>
-      <p class="lede">SiteComply helps Ontario municipalities and public sector organizations meet their AODA obligations and WCAG standards, with audits, fixes and ongoing monitoring.</p>
+      <p class="lede">Audits, fixes and monitoring for Ontario municipalities and public sector organizations. Start with a free scan, then get a clear plan to reach WCAG 2.0 Level AA.</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="#scan">Get a free site scan</a>
-        <a class="btn btn-ghost" href="#how">See how it works</a>
+        <a class="btn btn-primary" href="#scan">Get a free scan{ARROW}</a>
+        <a class="btn btn-ghost" href="#compare">See what you get</a>
       </div>
       <ul class="hero-meta">
-        <li>{CHECK}AODA &amp; WCAG 2.0 AA</li>
-        <li>{CHECK}Ontario-based &amp; Canadian-owned</li>
-        <li>{CHECK}Free, no-commitment scan</li>
+        <li>{CHECK}Ontario-based, Canadian-owned</li>
+        <li>{CHECK}Automated and manual testing</li>
+        <li>{CHECK}Reply within one business day</li>
       </ul>
     </div>
     <figure class="report" aria-labelledby="report-cap">
@@ -269,21 +276,30 @@ home = f'''
   </div>
 </section>
 
-<div class="trust">
-  <div class="container trust-inner">
-    <p>Built for Ontario municipalities and public sector organizations</p>
-    <ul class="chips">
-      <li>{bld}Municipalities</li><li>{sch}School boards</li><li>{hos}Hospitals</li><li>{cap}Colleges &amp; universities</li><li>{gov}Provincial agencies</li>
-    </ul>
+<section class="facts-wrap" aria-labelledby="facts-h">
+  <div class="container">
+    <h2 class="sr-only" id="facts-h">Key facts</h2>
+    <dl class="facts reveal">
+      <div><dt>The deadline</dt><dd><b>Jan 1, 2021</b>Public sector websites had to be accessible by this date.</dd></div>
+      <div><dt>The standard</dt><dd><b>WCAG 2.0 AA</b>What Ontario's accessibility law requires of your website.</dd></div>
+      <div><dt>Full audit</dt><dd><b>5 to 10 days</b>Typical turnaround, in business days.</dd></div>
+      <div><dt>Our reply</dt><dd><b>1 business day</b>For every question, quote request or RFP.</dd></div>
+    </dl>
+    <div class="trust-inner">
+      <p>We work with</p>
+      <ul class="chips">
+        <li>{bld}Municipalities</li><li>{sch}School boards</li><li>{hos}Hospitals</li><li>{cap}Colleges &amp; universities</li><li>{gov}Provincial agencies</li>
+      </ul>
+    </div>
   </div>
-</div>
+</section>
 
 <section class="section" aria-labelledby="why-h">
   <div class="container">
     <div class="section-head reveal">
       <span class="kicker">Why it matters</span>
-      <h2 id="why-h">Why accessibility compliance matters for your municipality</h2>
-      <p>Three reasons Ontario public sector organizations can't put this off.</p>
+      <h2 id="why-h">Why accessibility compliance can't wait</h2>
+      <p>Three reasons this belongs on this year's work plan.</p>
     </div>
     <div class="grid-3">
       <article class="card reveal">{icon(I_SCALE)}<h3>It's the law</h3><p>The Accessibility for Ontarians with Disabilities Act (AODA) requires all Ontario public sector organizations to meet WCAG 2.0 Level AA. Non-compliance can result in significant fines and reputational risk.</p></article>
@@ -298,7 +314,7 @@ home = f'''
     <div class="section-head reveal">
       <span class="kicker">Services</span>
       <h2 id="svc-h">What SiteComply does</h2>
-      <p>End-to-end accessibility compliance services tailored to Ontario's public sector, from the first audit to ongoing monitoring.</p>
+      <p>Four services that take you from a first audit to a website that stays compliant. Buy one or combine them.</p>
     </div>
     <div class="grid-2">
       <article class="card reveal"><div class="card-top">{icon(I_SEARCH).replace('class="icon"','class="icon"')}<span class="tag">Core</span></div><h3>Accessibility Audits</h3><p>A thorough review of your website against WCAG 2.0, 2.1 and 2.2 Level AA criteria. You get a prioritized report of issues with clear remediation guidance.</p>
@@ -313,6 +329,32 @@ home = f'''
   </div>
 </section>
 
+
+<section class="section" id="compare" aria-labelledby="cmp-h">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">What you get</span>
+      <h2 id="cmp-h">Free scan or full audit?</h2>
+      <p>The free scan shows you where you stand. The full audit is what gets you to compliance.</p>
+    </div>
+    <div class="table-wrap compare reveal">
+      <table role="table">
+        <thead role="rowgroup"><tr role="row"><td role="cell" data-label="Free scan"></td><th role="columnheader" scope="col">Free scan<span>No cost, no commitment</span></th><th role="columnheader" scope="col" class="is-main">Full audit<span>Written quote for your site</span></th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th role="rowheader" scope="row">Automated WCAG 2.0 AA tests</th><td role="cell" data-label="Free scan">{YES}</td><td role="cell" class="is-main" data-label="Full audit">{YES}</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Pages covered</th><td role="cell" data-label="Free scan">Up to 25 public pages</td><td role="cell" class="is-main" data-label="Full audit">Templates, key pages and documents, scoped with you</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Manual keyboard and screen reader testing</th><td role="cell" data-label="Free scan">{NO}</td><td role="cell" class="is-main" data-label="Full audit">{YES}</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">PDFs and documents reviewed</th><td role="cell" data-label="Free scan">{NO}</td><td role="cell" class="is-main" data-label="Full audit">{YES}</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">What you receive</th><td role="cell" data-label="Free scan">Plain-language summary of the top issues</td><td role="cell" class="is-main" data-label="Full audit">Prioritized report with guidance on how to fix each issue</td></tr>
+          <tr role="row"><th role="rowheader" scope="row">Timing</th><td role="cell" data-label="Free scan">Report sent by email</td><td role="cell" class="is-main" data-label="Full audit">Typically 5 to 10 business days</td></tr>
+        </tbody>
+        <tfoot role="rowgroup"><tr role="row"><td role="cell" data-label="Free scan"></td><td role="cell" data-label="Free scan"><a class="btn btn-ghost btn-sm" href="#scan">Get a free scan</a></td><td role="cell" class="is-main" data-label="Full audit"><a class="btn btn-primary btn-sm" href="contact.html">Request a quote</a></td></tr></tfoot>
+      </table>
+    </div>
+    <p class="cmp-more reveal">Want to see real results first? <a href="demo.html">View sample reports from 14 Ontario government websites</a>.</p>
+  </div>
+</section>
+
 <section class="section sky" id="how" aria-labelledby="how-h">
   <div class="container">
     <div class="section-head reveal">
@@ -321,10 +363,33 @@ home = f'''
       <p>From your first free scan to a site that stays compliant.</p>
     </div>
     <ol class="steps">
-      <li class="reveal"><h3>Request your free scan</h3><p>Submit your website URL and we'll run a preliminary accessibility scan, no commitment required.</p><span class="when">Free</span></li>
-      <li class="reveal"><h3>Review your results</h3><p>We walk you through the findings, explain your compliance gaps and recommend a path forward tailored to your organization's needs and timeline.</p><span class="when">Walkthrough</span></li>
-      <li class="reveal"><h3>Get compliant and stay compliant</h3><p>We support your team through remediation and provide ongoing monitoring so your site stays compliant as it evolves.</p><span class="when">Ongoing</span></li>
+      <li class="reveal"><h3>Request your free scan</h3><p>Give us your website address. We test up to 25 public pages and email you the results. No commitment.</p><span class="when">Free</span></li>
+      <li class="reveal"><h3>Review your results</h3><p>We walk you through the findings, explain the gaps and send a written quote for the audit and fixes your site needs.</p><span class="when">Review and quote</span></li>
+      <li class="reveal"><h3>Get compliant and stay compliant</h3><p>We support your team through remediation and provide ongoing monitoring so your site stays compliant as it evolves.</p><span class="when">Audit, fix, monitor</span></li>
     </ol>
+  </div>
+</section>
+
+
+<section class="section navy" id="procurement" aria-labelledby="proc-h">
+  <div class="container proc">
+    <div class="reveal">
+      <span class="kicker">For procurement and IT leads</span>
+      <h2 id="proc-h">Easy to evaluate, easy to buy</h2>
+      <p class="lede">Issuing an RFP or RFQ, or buying directly? Here is what you can put in front of your evaluation committee.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="contact.html">Request a quote{ARROW}</a>
+        <a class="btn btn-ghost" href="mailto:{EMAIL}?subject=RFP%20or%20RFQ%20for%20SiteComply">Send us your RFP</a>
+      </div>
+      <p class="proc-more"><a href="demo.html">See sample reports</a></p>
+    </div>
+    <ul class="proc-list reveal">
+      <li>{CHECK}<div><strong>A defined scope.</strong> Every quote lists the templates, pages and documents we will test.</div></li>
+      <li>{CHECK}<div><strong>Findings tied to the standard.</strong> Each issue is mapped to its WCAG success criterion and the related AODA requirement.</div></li>
+      <li>{CHECK}<div><strong>Clear deliverables.</strong> A prioritized report, fix guidance for your team or vendor, and documentation for your compliance report.</div></li>
+      <li>{CHECK}<div><strong>Works with your current vendor.</strong> Any CMS or web partner, including eSolutions, Granicus, WordPress and Drupal.</div></li>
+      <li>{CHECK}<div><strong>Direct access to the founders.</strong> The people who answer your questions are the people doing the work.</div></li>
+    </ul>
   </div>
 </section>
 
@@ -344,12 +409,12 @@ home = f'''
   <div class="container">
     <div class="cta">
       <div>
-        <span class="kicker">Free site scan</span>
-        <h2 id="scan-cta-h">Get your free site scan</h2>
+        <span class="kicker">Start here</span>
+        <h2 id="scan-cta-h">Get your free scan</h2>
         <p class="lede">Find out where your website stands against AODA and WCAG requirements. No cost, no commitment.</p>
         <p>The scan only reviews what's already public on your website, nothing behind a login, and collects no personal information.</p>
         <ul>
-          <li>{CHECK}Automated review of your homepage and key pages</li>
+          <li>{CHECK}Automated test of up to 25 public pages</li>
           <li>{CHECK}Snapshot of your current compliance status</li>
           <li>{CHECK}Plain-language summary of the top issues</li>
           <li>{CHECK}Findings shared only with you</li>
@@ -399,17 +464,17 @@ about = f'''
     </ul>
   </div>
   <div class="grid-2">
-    <div class="card reveal">{icon(I_MAPLE)}<h3>Canadian-owned</h3><p>Ontario-based, with data and reports handled in Canada.</p></div>
-    <div class="card reveal">{icon(I_BOOK)}<h3>Public sector focus</h3><p>We know the IASR, council timelines and procurement.</p></div>
+    <div class="card reveal">{icon(I_MAPLE)}<h3>Canadian-owned</h3><p>Ontario-based. Scan requests and results are stored in Canada.</p></div>
+    <div class="card reveal">{icon(I_BOOK)}<h3>Public sector focus</h3><p>Built around the IASR, council timelines and public procurement.</p></div>
     <div class="card reveal">{icon(I_LAYERS)}<h3>WCAG 2.0 to 2.2</h3><p>Compliant today and ready for tomorrow's standard.</p></div>
-    <div class="card reveal">{icon(I_EYE)}<h3>Lived experience</h3><p>Testing reflects how residents actually use your site.</p></div>
+    <div class="card reveal">{icon(I_EYE)}<h3>Real-world testing</h3><p>Keyboard and screen reader checks, the way residents use your site.</p></div>
   </div>
 </div></section>
 {founders_section()}
 <section class="section alt"><div class="container center">
   <h2>Ready to see where you stand?</h2>
   <p style="font-size:1.1rem;max-width:56ch;margin:0 auto 24px">Start with a free, no-commitment scan of your website.</p>
-  <div class="btn-row"><a class="btn btn-primary" href="index.html#scan">Get a free site scan</a><a class="btn btn-ghost" href="contact.html">Contact us</a></div>
+  <div class="btn-row"><a class="btn btn-primary" href="index.html#scan">Get a free scan</a><a class="btn btn-ghost" href="contact.html">Contact us</a></div>
 </div></section>
 '''
 page("about.html", "About SiteComply | Ontario Accessibility Compliance", "SiteComply is an Ontario-based, Canadian-owned accessibility firm helping municipalities and public sector organizations meet AODA and WCAG.", "about", about)
@@ -425,6 +490,7 @@ contact = f'''
   <div class="stack">
     <div class="card">{icon(I_MAIL)}<h3>Email</h3><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
     <div class="card">{icon(I_CLOCK)}<h3>Response time</h3><p>Within one business day, Monday to Friday, Eastern Time.</p></div>
+    <div class="card">{icon(I_FILE)}<h3>RFPs and quotes</h3><p>Send your RFP, RFQ or a short description of your website. Quotes list the scope, deliverables and timeline.</p></div>
     <div class="card">{icon(I_MAPLE)}<h3>Service area</h3><p>Serving municipalities and public sector organizations across Ontario, remotely and on-site.</p></div>
   </div>
   <form class="form" data-sc-form action="{FORM_ACTION}" method="POST" novalidate aria-labelledby="contact-h" data-success="Thanks! Your message has been sent. We'll reply within one business day.">
@@ -699,7 +765,7 @@ nf = '''
 page("404.html", "Page not found | SiteComply", "The page you were looking for could not be found.", "", nf.replace('href="index.html', 'href="/index.html'))
 # 404 is served from any path, so make its asset links absolute
 p = os.path.join(ROOT,"404.html"); s = open(p).read()
-s = s.replace('href="assets/','href="/assets/').replace('src="assets/','src="/assets/').replace('href="index.html','href="/index.html').replace('href="about.html','href="/about.html').replace('href="resources.html','href="/resources.html').replace('href="contact.html','href="/contact.html').replace('href="aoda-guide.html','href="/aoda-guide.html').replace('href="wcag-overview.html','href="/wcag-overview.html').replace('href="compliance-checklist.html','href="/compliance-checklist.html').replace('href="accessibility.html','href="/accessibility.html').replace('href="privacy.html','href="/privacy.html').replace('href="terms.html','href="/terms.html')
+s = s.replace('href="assets/','href="/assets/').replace('src="assets/','src="/assets/').replace('href="index.html','href="/index.html').replace('href="about.html','href="/about.html').replace('href="resources.html','href="/resources.html').replace('href="contact.html','href="/contact.html').replace('href="aoda-guide.html','href="/aoda-guide.html').replace('href="wcag-overview.html','href="/wcag-overview.html').replace('href="compliance-checklist.html','href="/compliance-checklist.html').replace('href="accessibility.html','href="/accessibility.html').replace('href="privacy.html','href="/privacy.html').replace('href="terms.html','href="/terms.html').replace('href="demo.html','href="/demo.html')
 open(p,"w").write(s)
 
 # ---------- Demo, report and scanner pages ----------

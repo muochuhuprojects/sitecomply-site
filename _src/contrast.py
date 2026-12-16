@@ -19,7 +19,8 @@ PAIRS += [("good", "paper", TEXT), ("good", "surface", TEXT), ("good", "sunk", T
           ("bad-ink", "bad-bg", TEXT), ("warn-ink", "warn-bg", TEXT), ("ok-ink", "ok-bg", TEXT), ("info-ink", "info-bg", TEXT),
           ("na-ink", "na-bg", TEXT), ("ink", "sunk", TEXT),
           ("field-line", "paper", UI), ("field-line", "surface", UI), ("field-line", "sunk", UI), ("field-line", "sky", UI),
-          ("accent", "paper", UI), ("accent", "sunk", UI), ("accent", "sky", UI)]
+          ("accent", "paper", UI), ("accent", "sunk", UI), ("accent", "sky", UI), ("accent-ink", "accent-2", UI),
+          ("good", "sky", UI), ("ok-ink", "ok-bg", TEXT)]
 bad = 0
 for name, t in (("light", light), ("dark", dark)):
     for fg, bg, need in PAIRS:
@@ -27,6 +28,7 @@ for name, t in (("light", light), ("dark", dark)):
         if r < need: bad += 1; print(f"FAIL {name}: {fg} on {bg} = {r:.2f} (needs {need})")
 # fixed footer colours
 for fg in ("#d6deea", "#ffffff", "#b9d2f2", "#e6ecf4"):
-    r = ratio(fg, "#10243f")
-    if r < TEXT: bad += 1; print(f"FAIL footer: {fg} = {r:.2f}")
+    for bg in ("#10243f", "#182f4d"):
+        r = ratio(fg, bg)
+        if r < TEXT: bad += 1; print(f"FAIL navy: {fg} on {bg} = {r:.2f}")
 print("all pairs pass" if not bad else f"{bad} failing"); sys.exit(1 if bad else 0)
